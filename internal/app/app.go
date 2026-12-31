@@ -1,10 +1,7 @@
 package app
 
 import (
-	"context"
 	"log"
-	"os/signal"
-	"syscall"
 
 	"github.com/Kargozaur/music_bot/internal/pkg"
 )
@@ -21,10 +18,10 @@ func New() *App {
 }
 
 func (a *App) Run() {
-	sigCtx, stop := signal.NotifyContext(context.Background(), syscall.SIGKILL, syscall.SIGTERM, syscall.SIGINT)
-	defer stop()
+	// sigCtx, stop := signal.NotifyContext(context.Background(), syscall.SIGKILL, syscall.SIGTERM, syscall.SIGINT)
+	// defer stop()
 
-	if err := a.pkg.Run(sigCtx); err != nil {
+	if err := a.pkg.Run(nil); err != nil {
 		log.Fatal(err.Error())
 	}
 }

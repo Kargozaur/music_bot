@@ -10,6 +10,7 @@ import (
 
 func RegisterRoutes(routes *bot.Router) {
 	routes.Command("ping", "Check status", command.Pong)
+	routes.Command("getav", "Get your avatar URL", command.Avatar)
 
 	withInteractions(routes)
 	validate(routes)

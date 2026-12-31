@@ -35,5 +35,8 @@ func New() *Pkg {
 }
 
 func (p *Pkg) Run(ctx context.Context) error {
+	if ctx == nil {
+		return p.bot.Run()
+	}
 	return p.bot.RunContext(ctx)
 }
