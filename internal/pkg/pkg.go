@@ -1,14 +1,18 @@
 package pkg
 
 import (
+	"context"
+
 	"github.com/Kargozaur/music_bot/internal/config"
+	"github.com/Kargozaur/music_bot/internal/pkg/prep"
+	"github.com/Kargozaur/music_bot/internal/pkg/routes"
 	"github.com/discord-go/discord.go/bot"
 )
 
 type Pkg struct {
 	Config *config.Config
-	Bot    *bot.Bot
-	Router *bot.Router
+	bot    *bot.Bot
+	router *bot.Router
 }
 
 func New() *Pkg {
@@ -20,9 +24,16 @@ func New() *Pkg {
 	router := bot.NewRouter()
 	b := bot.New(cfg.Token(), bot.WithRouter(router))
 
+	routes.RegisterRoutes(router)
+	prep.Prep(b)
+
 	return &Pkg{
 		Config: &cfg,
-		Bot:    b,
-		Router: router,
+		bot:    b,
+		router: router,
 	}
+}
+
+func (p *Pkg) Run(ctx context.Context) error {
+	return p.bot.RunContext(ctx)
 }

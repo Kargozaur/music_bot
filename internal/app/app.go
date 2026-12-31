@@ -7,7 +7,6 @@ import (
 	"syscall"
 
 	"github.com/Kargozaur/music_bot/internal/pkg"
-	"github.com/Kargozaur/music_bot/internal/routes"
 )
 
 type App struct {
@@ -25,10 +24,7 @@ func (a *App) Run() {
 	sigCtx, stop := signal.NotifyContext(context.Background(), syscall.SIGKILL, syscall.SIGTERM, syscall.SIGINT)
 	defer stop()
 
-	routes.Prep(a.pkg.Bot)
-	routes.RegisterRoutes(a.pkg.Router)
-
-	if err := a.pkg.Bot.RunContext(sigCtx); err != nil {
+	if err := a.pkg.Run(sigCtx); err != nil {
 		log.Fatal(err.Error())
 	}
 }

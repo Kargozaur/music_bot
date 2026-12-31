@@ -1,4 +1,4 @@
-package routes
+package command
 
 import (
 	"log"
@@ -6,7 +6,7 @@ import (
 	"github.com/discord-go/discord.go/bot"
 )
 
-func pong(ctx *bot.InteractionContext) {
+func Pong(ctx *bot.InteractionContext) {
 	if err := ctx.Reply("pong"); err != nil {
 		log.Printf("failed to respond to a message: %v", err)
 	}
